@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Accessible Photo Gallery</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; background: #f4f4f4; color: #222; }
+    #image {
+      width: 600px; height: 450px; max-width: 95%; margin: 20px auto;
+      display: flex; align-items: center; justify-content: center;
+      background-color: #dddddd; background-size: cover; background-position: center;
+      color: #000000; font-size: 1.4rem; font-weight: bold;
+      text-shadow: 0 0 6px #ffffff; border-radius: 8px;
+    }
+    .preview { width: 140px; height: 105px; margin: 5px; border-radius: 6px; cursor: pointer; }
+    .preview:focus { outline: 4px solid #0044cc; outline-offset: 2px; }
+  </style>
+</head>
+<body onload="addTabFocus()">
+  <main>
+    <h1>My Accessible Photo Gallery</h1>
+    <p>Hover over a photo, or use the Tab key to move between photos, to see it larger.</p>
+
+    <div id="image" aria-live="polite">Hover over an image below to display here.</div>
+
+    <div id="gallery">
+      <img class="preview" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNDUwIj48cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQ1MCIgZmlsbD0iI2U3NmY1MSIvPjx0ZXh0IHg9IjMwMCIgeT0iMjM1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMzQiIGZpbGw9IiNmZmZmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPk9yYW5nZSBzdW5zZXQgb3ZlciByb2xsaW5nIGhpbGxzPC90ZXh0Pjwvc3ZnPg==" alt="Orange sunset over rolling hills"
+           onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
+      <img class="preview" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNDUwIj48cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQ1MCIgZmlsbD0iIzI3N2RhMSIvPjx0ZXh0IHg9IjMwMCIgeT0iMjM1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMzQiIGZpbGw9IiNmZmZmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkNhbG0gYmx1ZSBsYWtlIGF0IG5vb248L3RleHQ+PC9zdmc+" alt="Calm blue lake at noon"
+           onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
+      <img class="preview" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNDUwIj48cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQ1MCIgZmlsbD0iIzQzYWE4YiIvPjx0ZXh0IHg9IjMwMCIgeT0iMjM1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMzQiIGZpbGw9IiNmZmZmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkdyZWVuIGZvcmVzdCBwYXRoIGluIHNwcmluZzwvdGV4dD48L3N2Zz4=" alt="Green forest path in spring"
+           onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
+      <img class="preview" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNDUwIj48cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQ1MCIgZmlsbD0iI2Y5Yzc0ZiIvPjx0ZXh0IHg9IjMwMCIgeT0iMjM1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMzQiIGZpbGw9IiNmZmZmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkdvbGRlbiBkZXNlcnQgZHVuZXM8L3RleHQ+PC9zdmc+" alt="Golden desert dunes"
+           onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
+      <img class="preview" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNDUwIj48cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQ1MCIgZmlsbD0iIzZhNGM5MyIvPjx0ZXh0IHg9IjMwMCIgeT0iMjM1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMzQiIGZpbGw9IiNmZmZmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlB1cnBsZSBuaWdodCBza3kgd2l0aCBzdGFyczwvdGV4dD48L3N2Zz4=" alt="Purple night sky with stars"
+           onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
+      <img class="preview" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNDUwIj48cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQ1MCIgZmlsbD0iIzU3NzU5MCIvPjx0ZXh0IHg9IjMwMCIgeT0iMjM1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMzQiIGZpbGw9IiNmZmZmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlNub3d5IG1vdW50YWluIHBlYWs8L3RleHQ+PC9zdmc+" alt="Snowy mountain peak"
+           onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
+    </div>
+  </main>
+
+  <script>
+    // Shows the hovered / focused photo in the big box
+    function upDate(previewPic) {
+      console.log("upDate triggered");
+      console.log("alt: " + previewPic.alt);
+      console.log("src: " + previewPic.src);
+
+      var box = document.getElementById("image");
+      box.innerHTML = previewPic.alt;
+      box.style.backgroundImage = "url('" + previewPic.src + "')";
+    }
+
+    // Puts the big box back to its original state
+    function unDo() {
+      var box = document.getElementById("image");
+      box.style.backgroundImage = "url('')";
+      box.innerHTML = "Hover over an image below to display here.";
+    }
+
+    // Runs on page load: gives every photo a tabindex so the keyboard can reach it
+    function addTabFocus() {
+      console.log("addTabFocus triggered: page loaded");
+      var pics = document.getElementsByClassName("preview");
+      for (var i = 0; i < pics.length; i++) {
+        pics[i].setAttribute("tabindex", "0");
+        console.log("tabindex added to image " + (i + 1));
+      }
+    }
+  </script>
+</body>
+</html>
